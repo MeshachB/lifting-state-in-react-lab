@@ -26,16 +26,31 @@ const App = () => {
     { name: 'Swiss Cheese', color: '#F1E1A8' },
   ];
 const [stack, setStack] = useState([]);
+
+const addToBurger = (ingredient) => {
+  setStack([...stack, ingredient]);
+};
+
+const removeFromBurger = (indexToRemove) => {
+  setStack(stack.filter((_, index) => index !== indexToRemove));
+};
+
+const newStack = stack.filter((_, i) => i !== index);
+  setStack(newStack);
+};
+
   return (
     <main>
       <h1>Burger Stacker</h1>
       <section>
-      <IngredientList ingredients={availableIngredients} />
-  <BurgerStack stack={stack} />
+      <IngredientList
+  ingredients={availableIngredients}
+  addToBurger={addToBurger} removeFromBurger={removeFromBurger} />
+  <BurgerStack stack={stack} removeFromBurger={removeFromBurger} />
       </section>
     </main>
   );
-};
+
 
 export default App;
 
