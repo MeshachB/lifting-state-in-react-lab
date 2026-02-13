@@ -1,12 +1,8 @@
 // src/App.jsx
-
-import './App.css'; 
+import './App.css';
 import IngredientList from "./components/IngredientList/IngredientList";
 import BurgerStack from "./components/BurgerStack/BurgerStack";
-
-import {useState} from "react"; 
-
-
+import { useState } from "react";
 
 const App = () => {
   const availableIngredients = [
@@ -25,31 +21,33 @@ const App = () => {
     { name: 'Cheddar Cheese', color: '#FDE18B' },
     { name: 'Swiss Cheese', color: '#F1E1A8' },
   ];
-const [stack, setStack] = useState([]);
 
-const addToBurger = (ingredient) => {
-  setStack([...stack, ingredient]);
-};
+  const [stack, setStack] = useState([]);
 
-const removeFromBurger = (indexToRemove) => {
-  setStack(stack.filter((_, index) => index !== indexToRemove));
-};
+  const addToBurger = (ingredient) => {
+    setStack([...stack, ingredient]);
+  };
 
-const newStack = stack.filter((_, i) => i !== index);
-  setStack(newStack);
-};
+  const removeFromBurger = (indexToRemove) => {
+    setStack(stack.filter((_, index) => index !== indexToRemove));
+  };
 
   return (
     <main>
       <h1>Burger Stacker</h1>
       <section>
-      <IngredientList
-  ingredients={availableIngredients}
-  addToBurger={addToBurger} removeFromBurger={removeFromBurger} />
-  <BurgerStack stack={stack} removeFromBurger={removeFromBurger} />
+        <IngredientList
+          ingredients={availableIngredients}
+          addToBurger={addToBurger}
+        />
+        <BurgerStack
+          stack={stack}
+          removeFromBurger={removeFromBurger}
+        />
       </section>
     </main>
   );
+};
 
 
 export default App;
